@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data People — HR-аналитика с заботой</title>
+<meta name="description" content="Data People помогает компаниям бережно видеть зоны риска в команде: дашборды, факторы ухода и рекомендации — с заботой, а не с тревогой. Внедрение за 2 недели.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary: #FF69B4;
+    --secondary: #FFB6C1;
+    --accent: #FF1493;
+    --bg: #FFF0F5;
+    --bg-2: #FFE4F0;
+    --text: #4A4A4A;
+    --muted: #9C7C87;
+    --white: #FFFFFF;
+    --hairline: rgba(255,105,180,0.18);
+    --grad-primary: linear-gradient(135deg, #FF69B4, #FF1493);
+    --grad-soft: linear-gradient(135deg, #FFF0F5, #FFE4F0);
+    --shadow: 0 8px 32px rgba(255,105,180,0.15);
+    --shadow-hover: 0 16px 48px rgba(255,105,180,0.25);
+    --radius-btn: 12px;
+    --radius-card: 16px;
+    --radius-section: 24px;
+    --wrap: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{ max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px){ .wrap{ padding: 0 20px; } }
+
+  a{ color: inherit; }
+  h1,h2,h3{ font-family: "Comfortaa", cursive, sans-serif; margin: 0; font-weight: 700; color: var(--text); }
+  em{ font-style: normal; background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .eyebrow{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--grad-primary);
+    box-shadow: 0 0 0 4px rgba(255,105,180,0.16);
+  }
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap;
+    padding: 16px 0; row-gap: 10px;
+  }
+  .brand{ display:flex; align-items:center; gap: 12px; text-decoration:none; }
+  .brand-mark{ width: 34px; height: 34px; flex: none; object-fit: contain; }
+  .brand-word{
+    font-family:"Comfortaa", cursive; font-weight:700; font-size: 19px;
+    color: var(--text); letter-spacing: -0.01em;
+  }
+  .brand-tag{
+    font-family:"Nunito", sans-serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 0.04em; color: var(--muted);
+    border-left: 1px solid var(--hairline); padding-left: 12px; margin-left: 2px;
+  }
+  @media (max-width: 560px){ .brand-tag{ display:none; } }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:"Nunito", sans-serif; font-weight: 700; font-size: 16px;
+    padding: 13px 24px; border-radius: var(--radius-btn); text-decoration:none;
+    cursor:pointer; border: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+  .btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn-primary{ background: var(--grad-primary); color: var(--white); box-shadow: var(--shadow); }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .btn-ghost{ background: var(--white); color: var(--text); border-color: var(--hairline); }
+  .btn-ghost:hover{ border-color: var(--primary); color: var(--accent); box-shadow: var(--shadow); }
+  .btn-sm{ padding: 10px 20px; font-size: 14.5px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 80px 0 96px;
+    background: var(--grad-soft);
+    position: relative; overflow: hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items:center;
+  }
+  .hero .wrap > div{ min-width: 0; }
+  @media (max-width: 900px){
+    .hero{ padding: 52px 0 60px; }
+    .hero .wrap{ grid-template-columns: 1fr; gap: 40px; }
+  }
+  .hero h1{
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.2; letter-spacing: -0.01em;
+    margin: 18px 0 22px;
+  }
+  .hero p.lede{
+    font-size: 18px; color: var(--muted); max-width: 46ch;
+    margin: 0 0 32px;
+  }
+  .hero-badges{ display:flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap: 5px;
+    background: var(--white); border: 1px solid var(--hairline); border-radius: 999px;
+    padding: 8px 16px; font-size: 13.5px; color: var(--muted); font-weight: 700;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge b{ color: var(--accent); font-family:"Comfortaa", cursive; }
+  .hero-badge sup{ cursor: help; color: var(--muted); font-weight: 400; }
+  .hero-actions{ display:flex; align-items:center; gap: 22px; flex-wrap: wrap; }
+  .link-arrow{ font-size: 15px; font-weight: 700; text-decoration:none; color: var(--text); display:inline-flex; gap:6px; align-items:center; border-bottom: 2px solid var(--hairline); padding-bottom: 2px; }
+  .link-arrow:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Yuni mascot ---------- */
+  .yuni{ display:block; filter: drop-shadow(0 10px 18px rgba(255,20,147,0.18)); }
+  .yuni-float{ animation: yuni-bob 4.2s ease-in-out infinite; }
+  @keyframes yuni-bob{
+    0%, 100%{ transform: translateY(0) rotate(-1.5deg); }
+    50%{ transform: translateY(-10px) rotate(1.5deg); }
+  }
+  .hero-visual{ position: relative; padding-top: 108px; }
+  .hero-yuni{
+    position: absolute; width: 98px; height: auto;
+    top: 0; right: 18px; z-index: 2;
+  }
+  @media (max-width: 900px){ .hero-visual{ padding-top: 88px; } .hero-yuni{ width: 82px; right: 4px; } }
+
+  /* ---------- Roster signature ---------- */
+  .roster-frame{
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-section);
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+  .roster-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap: wrap;
+    font-family:"Nunito", sans-serif; font-weight: 700; font-size: 12.5px; color: var(--muted);
+    letter-spacing: 0.02em; margin-bottom: 16px; gap: 6px 12px;
+  }
+  .roster-head b{ color: var(--accent); font-weight: 800; }
+  .roster-grid{
+    display:grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
+  }
+  @media (max-width: 480px){ .roster-grid{ grid-template-columns: repeat(9, 1fr); } }
+  .cell{
+    position: relative; aspect-ratio: 1; border-radius: 8px;
+    background: rgba(255,182,193,0.55);
+    border: 1px solid rgba(255,105,180,0.18);
+  }
+  .cell.warn{ background: var(--primary); border-color: var(--primary); }
+  .cell.risk{
+    background: var(--accent); border-color: var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(255,20,147,0.35); }
+    50%{ box-shadow: 0 0 0 7px rgba(255,20,147,0); }
+  }
+  .cell.risk .tip{
+    position:absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+    background: var(--text); border: 1px solid var(--accent); color: var(--white);
+    font-family:"Nunito", sans-serif; font-weight: 700; font-size: 11px; white-space: nowrap;
+    padding: 5px 10px; border-radius: 8px; opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 5;
+  }
+  .cell.risk:hover .tip, .cell.risk.show .tip{ opacity: 1; }
+  .roster-legend{
+    display:flex; gap: 18px; margin-top: 18px; flex-wrap: wrap;
+    font-family:"Nunito", sans-serif; font-weight: 700; font-size: 12px; color: var(--muted);
+  }
+  .roster-legend span{ display:inline-flex; align-items:center; gap: 6px; }
+  .swatch{ width: 10px; height: 10px; border-radius: 3px; display:inline-block; }
+
+  /* ---------- Sections generic ---------- */
+  section{ padding: 84px 0; border-top: 1px solid var(--hairline); }
+  .sec-head{ max-width: 640px; margin-bottom: 48px; }
+  .sec-head h2{ font-size: clamp(1.5rem, 3vw, 2.1rem); margin-top: 14px; line-height:1.25; }
+
+  /* ---------- Benefits ---------- */
+  .benefits{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  @media (max-width: 980px){ .benefits{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .benefits{ grid-template-columns: 1fr; } }
+  .card{
+    background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-card);
+    padding: 26px 22px; display:flex; flex-direction:column; gap: 14px;
+    box-shadow: var(--shadow); transition: all 0.3s ease;
+  }
+  .card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .card-icon{
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--grad-primary); display:flex; align-items:center; justify-content:center;
+  }
+  .card svg{ width: 24px; height: 24px; color: var(--white); }
+  .card h3{ font-size: 17px; color: var(--text); font-weight: 700; font-family: "Comfortaa", cursive; }
+  .card p{ font-size: 14.5px; color: var(--muted); margin:0; }
+
+  /* ---------- ROI calculator ---------- */
+  .calc-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius-section);
+    box-shadow: var(--shadow); padding: 36px;
+  }
+  .calc-grid > div{ min-width: 0; }
+  @media (max-width: 780px){ .calc-grid{ grid-template-columns: 1fr; padding: 26px; } }
+  .calc-inputs{ display:flex; flex-direction:column; gap: 16px; justify-content:center; }
+  .calc-results{ display:flex; flex-direction:column; gap: 14px; justify-content:center; }
+  .calc-result{
+    display:flex; justify-content:space-between; align-items:center; gap: 12px;
+    background: var(--bg); border-radius: var(--radius-card); padding: 14px 18px;
+  }
+  .calc-result span{ font-size: 13.5px; color: var(--muted); font-weight: 700; }
+  .calc-result b{ font-family:"Comfortaa", cursive; font-size: 1.25rem; color: var(--text); white-space: nowrap; }
+  .calc-result-accent{ background: var(--grad-primary); }
+  .calc-result-accent span, .calc-result-accent b{ color: var(--white); }
+  .calc-note{ margin-top: 18px; font-size: 12px; line-height: 1.5; color: var(--muted); max-width: 80ch; }
+
+  /* ---------- Integrations & Why us ---------- */
+  .pill-grid{ display:flex; flex-wrap: wrap; gap: 14px; }
+  .pill-card{
+    display:flex; align-items:center; gap: 10px;
+    background: var(--white); border: 1px solid var(--hairline); border-radius: 999px;
+    padding: 12px 20px 12px 16px; box-shadow: var(--shadow);
+  }
+  .pill-card .dot{ width: 10px; height: 10px; border-radius: 50%; background: var(--grad-primary); flex: none; }
+  .pill-card b{ font-family:"Nunito", sans-serif; font-weight: 800; color: var(--text); font-size: 14.5px; }
+  .pill-card span{ font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+  /* ---------- Story photo ---------- */
+  .story-photo{
+    width: 100%; height: auto; display:block;
+    border-radius: var(--radius-section); box-shadow: var(--shadow);
+  }
+
+  /* ---------- Trust ---------- */
+  .stat-row{ display:flex; gap: 44px; flex-wrap: wrap; margin-bottom: 44px; }
+  .stat b{
+    display:block; font-family:"Comfortaa", cursive; font-size: 2.1rem; font-weight:700;
+    background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat span{ font-size: 13px; color: var(--muted); font-weight: 700; }
+  .logos{ display:flex; flex-wrap: wrap; gap: 12px; padding-top: 30px; border-top: 1px solid var(--hairline); }
+  .logos span{
+    font-family:"Nunito", sans-serif; font-weight: 700;
+    font-size: 14px; color: var(--accent);
+    background: var(--bg); border: 1px solid var(--hairline);
+    padding: 8px 16px; border-radius: 999px;
+  }
+
+  /* ---------- Testimonial / Cases ---------- */
+  .cases-grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items:stretch; }
+  .cases-grid > div{ min-width: 0; }
+  @media (max-width: 780px){ .cases-grid{ grid-template-columns: 1fr; } }
+  .case-card{
+    background: var(--white); border-radius: var(--radius-section); border: 1px solid var(--hairline);
+    box-shadow: var(--shadow); padding: 34px;
+  }
+  .case-card-main .eyebrow{ margin-bottom: 4px; }
+  .case-stats{ display:flex; gap: 28px; margin: 14px 0 16px; flex-wrap: wrap; }
+  .case-stats b{ display:block; font-family:"Comfortaa", cursive; font-size: 1.7rem; color: var(--accent); }
+  .case-stats span{ font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .case-card > p{ color: var(--muted); font-size: 14.5px; margin: 0; }
+  .quote-mark{
+    font-family:"Comfortaa", cursive; font-size: 3rem; line-height: 1; display:block; margin-bottom: 6px;
+    background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .case-card blockquote{
+    margin: 0; font-family:"Comfortaa", cursive; font-weight: 600;
+    font-size: 1.2rem; line-height: 1.4; color: var(--text);
+  }
+  .case-card cite{ display:block; margin-top: 16px; font-style: normal; font-family:"Nunito"; font-weight: 700; font-size: 14px; color: var(--muted); }
+  .case-context{ margin-top: 12px !important; font-size: 12.5px !important; }
+
+  /* ---------- CTA / Form ---------- */
+  .cta-section{ background: var(--grad-soft); position: relative; overflow: hidden; }
+  .cta-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items:start; position: relative; }
+  .cta-grid > div{ min-width: 0; }
+  @media (max-width: 860px){ .cta-grid{ grid-template-columns: 1fr; gap: 32px; } }
+  .cta-copy h2{ font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height:1.25; }
+  .cta-copy p{ color: var(--muted); max-width: 42ch; margin-top: 14px; }
+  .cta-pdf-toggle{ background: none; border: none; padding: 0; margin-top: 18px; font-family: "Nunito", sans-serif; cursor: pointer; }
+  .cta-pdf-wrap{ display:none; margin-top: 14px; max-width: 340px; }
+  .cta-pdf-wrap.open{ display:block; }
+  .cta-pdf-wrap .lead{ padding: 18px; }
+  .cta-pdf-success{ display:none; margin-top: 12px; font-size: 13.5px; color: var(--accent); font-weight: 700; max-width: 340px; }
+  .cta-pdf-success.show{ display:block; }
+  .cta-yuni{ width: 116px; margin-top: 28px; }
+  @media (max-width: 860px){ .cta-yuni{ display:none; } }
+
+  form.lead{
+    display:flex; flex-direction:column; gap: 14px;
+    background: var(--white); border-radius: var(--radius-card); border: 1px solid var(--hairline);
+    padding: 28px; box-shadow: var(--shadow);
+  }
+  .field{ display:flex; flex-direction:column; gap: 6px; }
+  .field label{ font-size: 13px; color: var(--muted); font-family:"Nunito", sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+  .field input{
+    background: var(--bg); border: 1px solid var(--hairline); border-radius: var(--radius-btn);
+    padding: 13px 14px; color: var(--text); font-size: 15px; font-family: "Nunito", sans-serif;
+    transition: all 0.3s ease;
+  }
+  .field input:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,20,147,0.12); }
+  .field input::placeholder{ color: rgba(156,124,135,0.6); }
+  form.lead .btn{ margin-top: 6px; width: 100%; }
+  .form-note{ font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .success{
+    display:none; border: 1px solid var(--primary); border-radius: var(--radius-card);
+    padding: 30px; background: var(--white); box-shadow: var(--shadow);
+  }
+  .success h3{ font-family:"Comfortaa", cursive; color: var(--text); margin: 0 0 6px; font-size: 18px; }
+  .success p{ margin:0; color: var(--muted); font-size: 14.5px; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 40px 0; background: var(--white); }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 16px; }
+  .foot-brand{ display:flex; align-items:center; gap: 22px; }
+  .foot-logo{ width: 84px; height: 84px; object-fit: contain; flex: none; }
+  .foot-brand span{ font-family:"Comfortaa", cursive; font-weight: 700; font-size: 15px; color: var(--text); }
+  footer nav{ display:flex; gap: 24px; font-size: 14px; color: var(--muted); font-weight: 700; }
+  footer nav a{ text-decoration:none; }
+  footer nav a:hover{ color: var(--accent); }
+  .foot-small{ margin-top: 22px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="yuni-icon" viewBox="0 0 220 220">
+    <defs>
+      <linearGradient id="yuniMane" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FF69B4"/>
+        <stop offset="25%" stop-color="#FF1493"/>
+        <stop offset="50%" stop-color="#B892FF"/>
+        <stop offset="75%" stop-color="#7EC8FF"/>
+        <stop offset="100%" stop-color="#8DE8C0"/>
+      </linearGradient>
+      <linearGradient id="yuniHorn" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#FF1493"/>
+        <stop offset="100%" stop-color="#FFD9EC"/>
+      </linearGradient>
+    </defs>
+    <!-- mane -->
+    <path d="M52 70 C24 88 20 128 40 160 C30 140 36 112 58 96 C46 116 48 142 66 158 C56 138 60 112 82 98 C72 118 78 140 96 150" fill="none" stroke="url(#yuniMane)" stroke-width="13" stroke-linecap="round"/>
+    <!-- horn -->
+    <path d="M118 34 L132 76 L104 76 Z" fill="url(#yuniHorn)"/>
+    <path d="M112 54 L124 54 M110 64 L126 64" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <!-- ears -->
+    <path d="M78 58 L92 84 L68 82 Z" fill="#FF69B4"/>
+    <path d="M150 58 L136 84 L160 82 Z" fill="#FF69B4"/>
+    <path d="M80 66 L89 82 L74 80 Z" fill="#FFE4F0"/>
+    <path d="M148 66 L139 82 L154 80 Z" fill="#FFE4F0"/>
+    <!-- head -->
+    <ellipse cx="114" cy="132" rx="64" ry="58" fill="#FFB6C1"/>
+    <ellipse cx="114" cy="168" rx="36" ry="26" fill="#FFF6FA"/>
+    <!-- blush -->
+    <circle cx="76" cy="150" r="11" fill="#FF69B4" opacity="0.55"/>
+    <circle cx="152" cy="150" r="11" fill="#FF69B4" opacity="0.55"/>
+    <!-- eyes -->
+    <ellipse cx="94" cy="126" rx="10" ry="13" fill="#4A4A4A"/>
+    <ellipse cx="134" cy="126" rx="10" ry="13" fill="#4A4A4A"/>
+    <circle cx="97" cy="120" r="3.2" fill="#FFFFFF"/>
+    <circle cx="137" cy="120" r="3.2" fill="#FFFFFF"/>
+    <path d="M82 110 Q94 100 106 110" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M122 110 Q134 100 146 110" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+    <!-- smile -->
+    <path d="M98 172 Q114 184 130 172" fill="none" stroke="#4A4A4A" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="assets/datapeople-logo.png" alt="Data People">
+      <span class="brand-word">Data People</span>
+      <span class="brand-tag">HR-аналитика</span>
+    </a>
+    <a class="btn btn-primary btn-sm" href="#form">Оставить заявку</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="border-top:none;">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">HR-аналитика для растущих команд</span>
+        <h1>Команды сигналят о риске ухода — <em>задолго</em> до заявлений.</h1>
+        <p class="lede">Data People показывает, какая часть команды сейчас в зоне риска, и даёт рекомендации, что делать — бережно, по группам, а не пальцем в конкретного человека.</p>
+        <div class="hero-badges">
+          <span class="hero-badge"><b>–34%</b> текучки за 6 мес.<sup title="Среднее по 52 клиентам, следующим рекомендациям системы">*</sup></span>
+          <span class="hero-badge"><b>2 недели</b> до первых результатов</span>
+          <span class="hero-badge">от <b>350 ₽</b> / сотрудник в мес.</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">Оставить заявку</a>
+          <a class="link-arrow" href="#features">Как это работает →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="yuni yuni-float hero-yuni" aria-hidden="true"><use href="#yuni-icon"/></svg>
+        <div class="roster-frame">
+          <div class="roster-head">
+            <span>СОСТАВ КОМАНДЫ · <b>96</b> сотрудников</span>
+            <span><b>2</b> нуждаются в поддержке</span>
+          </div>
+          <div class="roster-grid" id="rosterGrid"></div>
+          <div class="roster-legend">
+            <span><i class="swatch" style="background:var(--secondary)"></i>стабильно</span>
+            <span><i class="swatch" style="background:var(--primary)"></i>стоит присмотреться</span>
+            <span><i class="swatch" style="background:var(--accent)"></i>нужна поддержка</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Что вы получаете</span>
+        <h2>От данных о людях — к решениям, которые их удерживают</h2>
+      </div>
+      <div class="benefits">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="12" r="7" stroke-dasharray="1.5 3.5"/></svg></div>
+          <h3>Замечаете, что человеку тяжело, — заранее</h3>
+          <p>Модель следит за сигналами вовлечённости, нагрузки и активности и бережно подсказывает, кому сейчас нужно больше внимания — за недели до того, как человек решит уйти.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 4 7-9"/><path d="M20 7h-4v4"/></svg></div>
+          <h3>Считаете цену текучки</h3>
+          <p>Каждый уход — это найм, адаптация и потерянная продуктивность. Data People показывает эту сумму и то, сколько вы бережёте, поддерживая людей вовремя.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Видите не только «кто в риске», но и почему</h3>
+          <p>Экран «Факторы риска» раскладывает причины по вашей компании: переработки, зарплата ниже рынка, отсутствие роста, конфликт с руководителем — с реальными процентами, а не догадками. Самый пересылаемый руководству экран продукта.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/></svg></div>
+          <h3>Понятно без своего аналитика</h3>
+          <p>Графики и рекомендации на человеческом языке — чтобы HR-директор, а не дата-сайентист, принимал решение за пять минут.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Сколько вы теряете</span>
+        <h2>Посчитайте цену текучки за 10 секунд</h2>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="calcHeadcount">Сотрудников</label>
+            <input id="calcHeadcount" type="number" min="1" step="1" value="500">
+          </div>
+          <div class="field">
+            <label for="calcSalary">Средняя зарплата, ₽/мес</label>
+            <input id="calcSalary" type="number" min="0" step="1000" value="90000">
+          </div>
+          <div class="field">
+            <label for="calcTurnover">Текущая текучка, %</label>
+            <input id="calcTurnover" type="number" min="0" max="100" step="1" value="18">
+          </div>
+        </div>
+        <div class="calc-results">
+          <div class="calc-result">
+            <span>Вы теряете на текучке</span>
+            <b id="calcLoss">—</b>
+          </div>
+          <div class="calc-result">
+            <span>Data People стоит</span>
+            <b id="calcCost">—</b>
+          </div>
+          <div class="calc-result calc-result-accent">
+            <span>Потенциальная экономия в год</span>
+            <b id="calcSavings">—</b>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note">Расчёт: стоимость замены одного сотрудника — 7,5 средних месячных окладов (диапазон 6–9 по внутренней аналитике продаж); потенциальное снижение текучки — 34% при следовании рекомендациям системы (среднее по 52 клиентам, использующим продукт от 6 месяцев). Это оценка, а не гарантия результата.</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Как это выглядит</span>
+        <h2>Команда видит главное с первого взгляда</h2>
+      </div>
+      <img class="story-photo" src="images/team-dashboard.png" alt="Двое сотрудников с улыбкой смотрят на дашборд Data People на ноутбуке — видны показатели по команде, вовлечённости и найму">
+    </div>
+  </section>
+
+  <section id="integrations">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Интеграции</span>
+        <h2>Подключается к тому, чем вы уже пользуетесь</h2>
+      </div>
+      <div class="pill-grid">
+        <div class="pill-card"><i class="dot"></i><b>1С:ЗУП</b><span>подключение — 3 дня</span></div>
+        <div class="pill-card"><i class="dot"></i><b>SAP HR</b><span>подключение — 4 дня</span></div>
+        <div class="pill-card"><i class="dot"></i><b>Битрикс24</b><span>уведомления — за час</span></div>
+        <div class="pill-card"><i class="dot"></i><b>Slack</b><span>уведомления — за час</span></div>
+        <div class="pill-card"><i class="dot"></i><b>Корпоративная почта</b><span>настройка — за час</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-us">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Почему Data People</span>
+        <h2>Сделано с оглядкой на российские компании</h2>
+      </div>
+      <div class="benefits">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 7.9-8 9-4.6-1.1-8-4.5-8-9V7z"/></svg></div>
+          <h3>Данные — на серверах в России</h3>
+          <p>Для госкорпораций и банков это часто обязательное условие, а не пожелание.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 4 7-9"/></svg></div>
+          <h3>Точность 84% на горизонте 90 дней</h3>
+          <p>Модель обучена на поведении сотрудников российских компаний, а не адаптирована с западных данных.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+          <h3>Готовая интеграция с 1С</h3>
+          <p>80% наших клиентов подключают Data People поверх 1С:ЗУП без доработок.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <h3>От 350 ₽ за сотрудника в месяц</h3>
+          <p>Стартовая цена. Для крупных и enterprise-команд — индивидуальные условия.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Нам доверяют</span>
+        <h2>78 команд уже бережно следят за тем, что происходит с людьми</h2>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>78</b><span>компаний на Data People, из них 14 — enterprise</span></div>
+        <div class="stat"><b>72</b><span>NPS по опросу клиентов</span></div>
+        <div class="stat"><b>×6</b><span>средний ROI клиентов</span></div>
+      </div>
+      <div class="logos">
+        <span>Росатом</span>
+        <span>Тинькофф Страхование</span>
+        <span>ЛитРес</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonial">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Кейсы</span>
+        <h2>Как это работает на практике</h2>
+      </div>
+      <div class="cases-grid">
+        <div class="case-card case-card-main">
+          <span class="eyebrow">Росатом</span>
+          <div class="case-stats">
+            <div><b>18%→11%</b><span>текучка за 8 месяцев</span></div>
+            <div><b>47 млн ₽</b><span>подтверждённая экономия</span></div>
+          </div>
+          <p>Крупнейший кейс Data People: снижение текучки более чем на треть за 8 месяцев работы с системой. Опубликовано с письменного согласия компании.</p>
+        </div>
+        <div class="case-card">
+          <span class="quote-mark">“</span>
+          <blockquote>Если бы Data People был у нас полгода назад, мы бы это предотвратили.</blockquote>
+          <cite>HR, «Тинькофф Страхование»</cite>
+          <p class="case-context">23% команды андеррайтинга — в зоне выгорания, предотвращённые потери ≈ 8 млн ₽.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="cta-section">
+    <div class="wrap cta-grid">
+      <div class="cta-copy">
+        <span class="eyebrow">Оставить заявку</span>
+        <h2>Готовы бережно узнать, что происходит с вашей командой?</h2>
+        <p>Покажем дашборд на примере ваших данных и разберём, кому сейчас нужна поддержка.</p>
+        <button type="button" class="link-arrow cta-pdf-toggle" id="pdfToggle">Скачать бизнес-кейс для руководства →</button>
+        <div class="cta-pdf-wrap" id="pdfWrap">
+          <form class="lead" id="pdfForm">
+            <div class="field">
+              <label for="pdfEmail">Рабочая почта</label>
+              <input id="pdfEmail" name="pdfEmail" type="email" placeholder="you@company.ru" required>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="submit">Прислать PDF на почту</button>
+          </form>
+        </div>
+        <p class="cta-pdf-success" id="pdfSuccess">Готово! Двухстраничный PDF с ROI-расчётом и кейсами придёт вам на почту.</p>
+        <svg class="yuni yuni-float cta-yuni" aria-hidden="true"><use href="#yuni-icon"/></svg>
+      </div>
+      <div>
+        <form class="lead" id="leadForm" action="https://formspree.io/f/mnpabqwr" method="POST">
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="email">Рабочая почта</label>
+            <input id="email" name="email" type="email" placeholder="you@company.ru" required>
+          </div>
+          <div class="field">
+            <label for="company">Компания</label>
+            <input id="company" name="company" type="text" placeholder="Название компании" required>
+          </div>
+          <input type="hidden" name="_subject" value="Новая заявка с сайта Data People">
+          <input type="hidden" name="employees" id="leadEmployees">
+          <input type="hidden" name="avg_salary" id="leadSalary">
+          <input type="hidden" name="turnover_percent" id="leadTurnover">
+          <input type="hidden" name="calculated_annual_loss" id="leadLoss">
+          <input type="hidden" name="calculated_dp_cost" id="leadCost">
+          <input type="hidden" name="calculated_roi_savings" id="leadSavings">
+          <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          <p class="form-note">Ответим в течение рабочего дня. Спама не будет.</p>
+        </form>
+        <div class="success" id="successMsg">
+          <h3>Заявка отправлена</h3>
+          <p>Спасибо! Мы свяжемся с вами в течение рабочего дня и покажем дашборд на примере ваших данных.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img class="foot-logo" src="assets/datapeople-logo.png" alt="Data People">
+        <span>Data People — HR-аналитика</span>
+        <svg class="yuni" style="width:26px;height:26px;" aria-hidden="true"><use href="#yuni-icon"/></svg>
+      </div>
+      <nav>
+        <a href="#features">Возможности</a>
+        <a href="#trust">Клиенты</a>
+        <a href="#form">Заявка</a>
+      </nav>
+    </div>
+    <p class="foot-small">© 2026 Data People. Кейсы и цифры клиентов — реальные, опубликованы с согласия компаний. Виджет «состав команды» в начале страницы — иллюстративный, без данных реальных сотрудников.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var grid = document.getElementById('rosterGrid');
+  var total = 96;
+  var riskIdx = [];
+  while (riskIdx.length < 2){
+    var r = Math.floor(Math.random()*total);
+    if (riskIdx.indexOf(r) === -1) riskIdx.push(r);
+  }
+  var warnIdx = [];
+  while (warnIdx.length < 5){
+    var w = Math.floor(Math.random()*total);
+    if (riskIdx.indexOf(w) === -1 && warnIdx.indexOf(w) === -1) warnIdx.push(w);
+  }
+  var tips = ['вовлечённость ↓ 6 нед.', 'нужна поддержка'];
+
+  for (var i=0; i<total; i++){
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    if (riskIdx.indexOf(i) !== -1){
+      cell.className += ' risk';
+      var tip = document.createElement('span');
+      tip.className = 'tip';
+      tip.textContent = tips[riskIdx.indexOf(i) % tips.length];
+      cell.appendChild(tip);
+    } else if (warnIdx.indexOf(i) !== -1){
+      cell.className += ' warn';
+    }
+    grid.appendChild(cell);
+  }
+
+  var riskCells = grid.querySelectorAll('.cell.risk');
+  var showIdx = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && riskCells.length){
+    setInterval(function(){
+      riskCells.forEach(function(c){ c.classList.remove('show'); });
+      riskCells[showIdx % riskCells.length].classList.add('show');
+      showIdx++;
+    }, 2600);
+  }
+
+  var fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  var REPLACEMENT_SALARIES = 7.5;
+  var DP_PRICE_PER_MONTH = 350;
+  var SAVINGS_RATE = 0.34;
+
+  var calcHeadcount = document.getElementById('calcHeadcount');
+  var calcSalary = document.getElementById('calcSalary');
+  var calcTurnover = document.getElementById('calcTurnover');
+  var calcLoss = document.getElementById('calcLoss');
+  var calcCost = document.getElementById('calcCost');
+  var calcSavings = document.getElementById('calcSavings');
+
+  var leadEmployees = document.getElementById('leadEmployees');
+  var leadSalary = document.getElementById('leadSalary');
+  var leadTurnover = document.getElementById('leadTurnover');
+  var leadLoss = document.getElementById('leadLoss');
+  var leadCost = document.getElementById('leadCost');
+  var leadSavings = document.getElementById('leadSavings');
+
+  function updateCalc(){
+    var headcount = Math.max(0, Number(calcHeadcount.value) || 0);
+    var salary = Math.max(0, Number(calcSalary.value) || 0);
+    var turnover = Math.min(100, Math.max(0, Number(calcTurnover.value) || 0));
+
+    var leaversPerYear = headcount * (turnover / 100);
+    var loss = leaversPerYear * salary * REPLACEMENT_SALARIES;
+    var cost = headcount * DP_PRICE_PER_MONTH * 12;
+    var savings = loss * SAVINGS_RATE;
+
+    calcLoss.textContent = fmt.format(loss) + ' ₽/год';
+    calcCost.textContent = fmt.format(cost) + ' ₽/год';
+    calcSavings.textContent = fmt.format(savings) + ' ₽/год';
+
+    // Прокидываем цифры калькулятора в скрытые поля формы заявки,
+    // чтобы они ушли вместе с контактами в Formspree.
+    leadEmployees.value = headcount;
+    leadSalary.value = salary;
+    leadTurnover.value = turnover;
+    leadLoss.value = Math.round(loss) + ' ₽/год';
+    leadCost.value = Math.round(cost) + ' ₽/год';
+    leadSavings.value = Math.round(savings) + ' ₽/год';
+  }
+
+  [calcHeadcount, calcSalary, calcTurnover].forEach(function(input){
+    input.addEventListener('input', updateCalc);
+  });
+  updateCalc();
+
+  var form = document.getElementById('leadForm');
+  var success = document.getElementById('successMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response){
+      if (response.ok){
+        form.style.display = 'none';
+        success.style.display = 'block';
+      } else {
+        submitBtn.disabled = false;
+        alert('Не получилось отправить заявку. Попробуйте ещё раз или напишите нам напрямую.');
+      }
+    }).catch(function(){
+      submitBtn.disabled = false;
+      alert('Не получилось отправить заявку — проверьте соединение и попробуйте ещё раз.');
+    });
+  });
+
+  var pdfToggle = document.getElementById('pdfToggle');
+  var pdfWrap = document.getElementById('pdfWrap');
+  var pdfForm = document.getElementById('pdfForm');
+  var pdfSuccess = document.getElementById('pdfSuccess');
+  pdfToggle.addEventListener('click', function(){
+    pdfWrap.classList.toggle('open');
+  });
+  pdfForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    pdfWrap.classList.remove('open');
+    pdfToggle.style.display = 'none';
+    pdfSuccess.classList.add('show');
+  });
+})();
+</script>
+
+</body>
+</html>
